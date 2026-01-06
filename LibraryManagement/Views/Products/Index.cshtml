@@ -1,0 +1,39 @@
+﻿@model IEnumerable<LibraryManagement.Models.Product>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>المنتجات</h2>
+    <a asp-action="Create" class="btn btn-success btn-lg">اضافة منتج جديد</a>
+    <a asp-action="Deleted" class="btn btn-secondary btn-lg">المنتجات المحذوفة</a>
+</div>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    @foreach (var product in Model)
+    {
+        <div class="col">
+            <div class="card h-100 shadow-sm p-3">
+                <div class="card-body">
+                    <h5 class="card-title">@product.Name</h5>
+                    <p class="card-text"><strong>الفئة:</strong> @product.Category</p>
+                    <p class="card-text"><strong>السعر:</strong> @product.Price</p>
+                    <p class="card-text">
+                        <strong>الكمية:</strong>
+                        @if (product.Quantity <= product.LowStockThreshold)
+                        {
+                            <span class="text-danger">@product.Quantity (قليل!)</span>
+                        }
+                        else
+                        {
+                            <span>@product.Quantity</span>
+                        }
+                    </p>
+                </div>
+                <div class="card-footer d-flex justify-content-between">
+                    <a asp-action="AdjustQuantity" asp-route-id="@product.Id"
+                       class="btn btn-primary btn-sm flex-grow-1 me-1">تعديل الكمية</a>
+                    <a asp-action="Edit" asp-route-id="@product.Id" class="btn btn-warning btn-sm flex-grow-1 me-1">تعديل المنتج</a>
+                    <a asp-action="Delete" asp-route-id="@product.Id" class="btn btn-danger btn-sm flex-grow-1">حذف</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

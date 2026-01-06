@@ -1,0 +1,54 @@
+﻿@model List<LibraryManagement.Models.Customer>
+
+<h2 class="mb-3">العملاء المؤرشفين</h2>
+
+<a asp-action="Index" class="btn btn-secondary mb-3">
+    العودة للعملاء
+</a>
+
+<table class="table table-hover table-bordered align-middle">
+    <thead class="table-dark text-center">
+        <tr>
+            <th>الصورة</th>
+            <th>الاسم</th>
+            <th>رقم الهاتف</th>
+            <th>الرصيد</th>
+            <th>الإجراءات</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr class="text-center">
+                <td>
+                    <img src="@c.ImagePath"
+                         width="55"
+                         class="rounded-circle" />
+                </td>
+
+                <td>@c.Name</td>
+                <td>@c.PhoneNumber</td>
+                <td>@c.TotalDebt</td>
+
+                <td class="d-flex justify-content-center gap-2">
+                    <!-- تعديل الرصيد لإعادة استخدام العميل -->
+                    <a asp-action="AdjustDebt"
+                       asp-route-id="@c.Id"
+                       class="btn btn-warning btn-sm">
+                        تعديل الرصيد
+                    </a>
+
+                    <!-- استعادة العميل إذا كان لديه رصيد > 0 -->
+                    @if (c.TotalDebt > 0)
+                    {
+                        <a asp-action="Restore"
+                           asp-route-id="@c.Id"
+                           class="btn btn-success btn-sm">
+                            استعادة
+                        </a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

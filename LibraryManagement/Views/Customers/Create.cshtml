@@ -1,0 +1,34 @@
+﻿@model Customer
+
+<h2>إضافة عميل جديد</h2>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label>الاسم</label>
+        <input asp-for="Name" class="form-control" placeholder="اسم العميل" />
+    </div>
+
+    <div class="mb-3">
+        <label>رقم الهاتف</label>
+        <input asp-for="PhoneNumber" class="form-control" placeholder="رقم الهاتف" />
+    </div>
+
+    <div class="mb-3">
+        <label>الرصيد الحالي</label>
+        <input asp-for="TotalDebt" class="form-control" placeholder="0.00" step="0.01" />
+    </div>
+
+    <div class="mb-3">
+        <label>صورة العميل (اختياري)</label>
+        <input type="file" name="imageFile" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">حفظ</button>
+    <a asp-action="Index" class="btn btn-secondary">رجوع</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

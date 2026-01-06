@@ -1,0 +1,63 @@
+﻿@model IEnumerable<LibraryManagement.Models.Customer>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">العملاء</h2>
+
+    <div class="d-flex gap-2">
+        <a asp-action="Deleted" class="btn btn-outline-secondary">
+            العملاء المحذوفون
+        </a>
+        <a asp-action="Create" class="btn btn-success">
+            إضافة عميل جديد
+        </a>
+    </div>
+</div>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    @foreach (var customer in Model)
+    {
+        <div class="col">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body text-center">
+                    <img src="@customer.ImagePath"
+                         class="customer-img mb-3"
+                         alt="صورة العميل" />
+
+                    <h5 class="card-title fw-bold">@customer.Name</h5>
+
+                    <p class="text-muted mb-1">
+                        📞 @customer.PhoneNumber
+                    </p>
+
+                    <p class="fw-semibold">
+                        الرصيد:
+                        <span class="@(customer.TotalDebt == 0 ? "text-success" : "text-danger")">
+                            @customer.TotalDebt
+                        </span>
+                    </p>
+                </div>
+
+                <div class="card-footer bg-white border-0 d-flex gap-2">
+                    <a asp-action="Details"
+                       asp-route-id="@customer.Id"
+                       class="btn btn-primary btn-sm flex-fill">
+                        التفاصيل
+                    </a>
+
+                    <a asp-action="AdjustDebt"
+                       asp-route-id="@customer.Id"
+                       class="btn btn-warning btn-sm flex-fill">
+                        تعديل الرصيد
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@customer.Id"
+                       class="btn btn-outline-danger btn-sm flex-fill"
+                       onclick="return confirm('هل أنت متأكد من الحذف؟');">
+                        حذف
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

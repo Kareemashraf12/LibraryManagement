@@ -1,0 +1,33 @@
+﻿@model LibraryManagement.ViewModels.CustomerTransactionsViewModel
+
+<h2 class="mb-3">
+    عمليات الدفع - @Model.Customer.Name
+</h2>
+
+<a asp-action="Details"
+   asp-route-id="@Model.Customer.Id"
+   class="btn btn-secondary mb-3">
+    العودة لتفاصيل العميل
+</a>
+
+<table class="table table-hover table-bordered align-middle">
+    <thead class="table-dark text-center">
+        <tr>
+            <th>التاريخ</th>
+            <th>نوع العمليه</th>
+            <th>المبلغ</th>
+            <th>ملاحظات</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var t in Model.Transactions)
+        {
+            <tr class="text-center">
+                <td>@t.TransactionDate.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@(t.TransactionType == "Increase" ? "زيادة" : "نقص")</td>
+                <td>@t.Amount</td>
+                <td>@t.Note</td>
+            </tr>
+        }
+    </tbody>
+</table>

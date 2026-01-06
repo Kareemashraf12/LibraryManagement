@@ -1,0 +1,38 @@
+﻿@model Customer
+
+<h2>تعديل الدين</h2>
+
+<form asp-action="AdjustDebt" method="post">
+    <input type="hidden" name="customerId" value="@Model.Id" />
+
+    <div class="mb-3">
+        <label>اسم العميل</label>
+        <input class="form-control" value="@Model.Name" disabled />
+    </div>
+
+    <div class="mb-3">
+        <label>الرصيد الحالي</label>
+        <input class="form-control" value="@Model.TotalDebt" disabled />
+    </div>
+
+    <div class="mb-3">
+        <label>المبلغ</label>
+        <input type="number" name="amount" step="0.01" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label>نوع العملية</label>
+        <select name="transactionType" class="form-select">
+            <option value="Increase">زيادة</option>
+            <option value="Decrease">نقص</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>ملاحظة (اختياري)</label>
+        <input type="text" name="note" class="form-control" placeholder="أضف ملاحظة" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">تأكيد</button>
+    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">رجوع</a>
+</form>

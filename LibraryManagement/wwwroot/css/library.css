@@ -1,0 +1,56 @@
+﻿/* General body and background */
+body {
+    background-color: #f7f9fc;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Navbar styling */
+.navbar-brand {
+    font-weight: bold;
+    color: #2c3e50 !important;
+}
+
+.navbar-nav .nav-link {
+    font-weight: 500;
+}
+
+/* Cards for products/customers */
+.card {
+    border-radius: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+/* Buttons rounded */
+.btn {
+    border-radius: 8px;
+}
+
+/* Low stock warning */
+.text-lowstock {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+/* Footer styling */
+footer {
+    background-color: #ffffff;
+    padding: 15px 0;
+}
+
+/* Image style for customer */
+.customer-img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Responsive card layout */
+.row-cols-1, .row-cols-md-3 {
+    margin-bottom: 20px;
+}
